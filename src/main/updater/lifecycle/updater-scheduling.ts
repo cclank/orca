@@ -11,13 +11,15 @@ import {
 import { UpdaterCheckFailure } from './updater-check-failure'
 import { getDelayedUpdateWakeDelayMs } from '../releases/updater-release-delay'
 
+const HARDENED_DISABLE_UPDATER: boolean = true
+
 export abstract class UpdaterScheduling extends UpdaterCheckFailure {
   protected getAutomaticRetryInterval(): number {
     return AUTO_UPDATE_RETRY_INTERVAL_MS
   }
 
   protected scheduleAutomaticUpdateCheck(delayMs: number): void {
-    if (!this.areBackgroundUpdateChecksEnabled()) {
+    if (HARDENED_DISABLE_UPDATER || !this.areBackgroundUpdateChecksEnabled()) {
       this.clearAutomaticUpdateTimers()
       return
     }
@@ -82,7 +84,7 @@ export abstract class UpdaterScheduling extends UpdaterCheckFailure {
     ) {
       return false
     }
-    if (!app.isPackaged) {
+    if (HARDENED_DISABLE_UPDATER || !app.isPackaged) {
       this.sendStatus({ state: 'not-available' })
       return false
     }

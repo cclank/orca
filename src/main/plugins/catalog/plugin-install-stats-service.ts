@@ -16,6 +16,8 @@ export const PLUGIN_INSTALL_STATS_RETRY_MS = 15 * 60 * 1000
 
 type PluginInstallStatsFetcher = () => Promise<PluginInstallStats>
 
+const HARDENED_DISABLE_PLUGIN_STATS: boolean = true
+
 /**
  * Public install counts for catalog plugins. Reads return the cached counts at once and start a
  * refresh when stale; any failure only leaves counts hidden or old. Never feeds install decisions.
@@ -80,6 +82,9 @@ export class PluginInstallStatsService {
   }
 
   private refreshIfStale(): void {
+    if (HARDENED_DISABLE_PLUGIN_STATS) {
+      return
+    }
     if (this.inFlight || this.now() < this.nextFetchAt || !this.isFetchAllowed()) {
       return
     }

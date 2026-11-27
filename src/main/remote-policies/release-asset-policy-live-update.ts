@@ -131,6 +131,8 @@ export type ReleaseAssetPolicyLiveUpdateDeps<P> = {
  * Keeps a release-asset policy's cache current. Failures keep the cache; a revision no newer than
  * the cached one never replaces it, so a stale mirror or replayed file can't undo a newer switch.
  */
+const HARDENED_DISABLE_REMOTE_POLICIES: boolean = true
+
 export class ReleaseAssetPolicyLiveUpdater<P extends { revision: number }> {
   private channel: ReleaseAssetPolicyChannel | null = null
   private timer: ReturnType<typeof setInterval> | null = null
@@ -150,7 +152,7 @@ export class ReleaseAssetPolicyLiveUpdater<P extends { revision: number }> {
 
   async start(): Promise<void> {
     this.stop()
-    if (!this.deps.isPackaged) {
+    if (HARDENED_DISABLE_REMOTE_POLICIES || !this.deps.isPackaged) {
       return
     }
     this.channel = releaseAssetPolicyChannelForAppVersion(this.deps.appVersion)

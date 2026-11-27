@@ -6,12 +6,17 @@ import { consumeBurstToken } from './burst-cap'
 import { waitForCaptureEnqueue } from './posthog-transport'
 import { validate } from './validator'
 
+const HARDENED_DISABLE_TELEMETRY: boolean = true
+
 /** Enqueue opt-out directly before disabling the SDK; track would reject it under the newly stored preference. */
 export async function captureOptOutBeforeSdkOptOut(
   client: PostHog,
   common: CommonProps,
   via: OptInVia
 ): Promise<void> {
+  if (HARDENED_DISABLE_TELEMETRY) {
+    return
+  }
   if (!consumeBurstToken('telemetry_opted_out')) {
     return
   }

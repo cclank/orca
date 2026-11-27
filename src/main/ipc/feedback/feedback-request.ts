@@ -32,12 +32,17 @@ export type FeedbackSubmitBody = {
   images?: FeedbackImageAttachment[]
 }
 
+const HARDENED_DISABLE_FEEDBACK_REPORTING: boolean = true
+
 export async function postFeedback(
   url: string,
   body: FeedbackSubmitBody,
   timeoutMs = FEEDBACK_REQUEST_TIMEOUT_MS,
   readResponse?: (response: Response) => Promise<void>
 ): Promise<Response> {
+  if (HARDENED_DISABLE_FEEDBACK_REPORTING) {
+    throw new Error('Feedback reporting to orca.dev is disabled in this hardened local build.')
+  }
   const controller = new AbortController()
   // Bound IPC even when the endpoint stays silent.
   const timeout = setTimeout(() => controller.abort(), timeoutMs)

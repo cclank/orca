@@ -38,6 +38,8 @@ import type {
 } from './updater-state'
 import { getGenericUpdateFeedOptions } from '../updater-generic-feed-options'
 
+const HARDENED_DISABLE_UPDATER: boolean = true
+
 export type UpdaterSetupOptions = {
   getMainWindow?: () => BrowserWindow | null
   getLastUpdateCheckAt?: () => number | null
@@ -193,7 +195,7 @@ export class UpdaterSetup extends UpdaterDownloadInstall {
       })
     }
 
-    if (!app.isPackaged) {
+    if (HARDENED_DISABLE_UPDATER || !app.isPackaged) {
       return
     }
 

@@ -20,6 +20,8 @@ const PLUGIN_KILL_LIST_FETCH_TIMEOUT_MS = 30_000
 
 type PluginKillListFetcher = () => Promise<PluginKillList>
 
+const HARDENED_DISABLE_PLUGIN_KILL_LIST: boolean = true
+
 export class PluginKillListService {
   private readonly store: PluginKillListStore
   private readonly fetcher: PluginKillListFetcher
@@ -72,6 +74,9 @@ export class PluginKillListService {
   }
 
   refresh(): Promise<PluginKillList> {
+    if (HARDENED_DISABLE_PLUGIN_KILL_LIST) {
+      return Promise.resolve(this.currentList ?? emptyKillList())
+    }
     const refresh = this.refreshChain
       .catch(() => this.currentList ?? emptyKillList())
       .then(() => this.performRefresh())
@@ -103,6 +108,10 @@ export class PluginKillListService {
 
   /** Keeps a background refresh running while plugins are on; stops it when they are off. */
   syncPeriodicRefresh(enabled: boolean, intervalMs = PLUGIN_KILL_LIST_REFRESH_INTERVAL_MS): void {
+    if (HARDENED_DISABLE_PLUGIN_KILL_LIST) {
+      this.dispose()
+      return
+    }
     if (!enabled) {
       this.dispose()
       return

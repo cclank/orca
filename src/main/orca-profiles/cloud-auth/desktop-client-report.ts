@@ -47,10 +47,15 @@ function updateReportFields(status: UpdateStatus | undefined): string[] {
   return ['upd=idle']
 }
 
+const HARDENED_DISABLE_DESKTOP_REPORT: boolean = true
+
 export function collectAuthorizedDesktopReport(
   capabilities: OrcaCloudCapabilities,
   identity: OrcaCloudSessionIdentity | undefined
 ): Record<string, string> | undefined {
+  if (HARDENED_DISABLE_DESKTOP_REPORT) {
+    return undefined
+  }
   if (!getDesktopReportingOrgIds(capabilities).length || !hasAppEnvironment()) {
     return undefined
   }

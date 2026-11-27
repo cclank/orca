@@ -47,8 +47,13 @@ async function fetchList(): Promise<AgentCliModelRequirementList> {
   return listSchema.parse(await response.json())
 }
 
+const HARDENED_DISABLE_REMOTE_MODEL_LIST: boolean = true
+
 /** The published list, else the one this build shipped with. */
 async function currentList(): Promise<AgentCliModelRequirementList> {
+  if (HARDENED_DISABLE_REMOTE_MODEL_LIST) {
+    return BUNDLED_LIST
+  }
   if (!fetched || Date.now() - fetched.at >= REFRESH_MS) {
     lookup ??= fetchList()
       .then((list) => {

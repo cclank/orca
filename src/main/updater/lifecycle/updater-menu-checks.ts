@@ -12,6 +12,8 @@ import { UpdaterScheduling } from './updater-scheduling'
 import { isPendingTeamRestart, ReleaseFeedPreflightError } from './updater-state'
 import type { UpdateCheckVariant } from './updater-types'
 
+const HARDENED_DISABLE_UPDATER: boolean = true
+
 export abstract class UpdaterMenuChecks extends UpdaterScheduling {
   protected checkForUpdatesFromMenu(options?: UpdateCheckOptions): void {
     if (
@@ -24,7 +26,7 @@ export abstract class UpdaterMenuChecks extends UpdaterScheduling {
     ) {
       return
     }
-    if (!app.isPackaged) {
+    if (HARDENED_DISABLE_UPDATER || !app.isPackaged) {
       this.sendStatus({ state: 'not-available', userInitiated: true })
       return
     }

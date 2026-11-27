@@ -84,7 +84,12 @@ export function loadPostHogSdk(): Promise<void> {
 
 export const isPostHogSdkLoaded = (): boolean => sdk !== null
 
+const HARDENED_DISABLE_POSTHOG: boolean = true
+
 export function createPostHogClient(writeKey: string, consent: ConsentState): PostHogSdk.PostHog {
+  if (HARDENED_DISABLE_POSTHOG) {
+    throw new Error('PostHog telemetry client is disabled in this hardened local build.')
+  }
   if (!sdk) {
     throw new Error('PostHog SDK is not loaded')
   }

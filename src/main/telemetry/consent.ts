@@ -49,7 +49,12 @@ function isEnvVarTruthy(name: string): boolean {
   return false
 }
 
+const HARDENED_DISABLE_TELEMETRY: boolean = true
+
 function resolveEnvOverride(): ConsentState | null {
+  if (HARDENED_DISABLE_TELEMETRY) {
+    return { effective: 'disabled', reason: 'orca_disabled' }
+  }
   if (
     getActiveManagedPolicy()?.disableTelemetry === true ||
     getActiveTeamCapabilities()?.teamPolicy?.disableTelemetry === true

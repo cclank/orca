@@ -16,7 +16,12 @@ export function resolveDiagnosticBuildIdentity(): 'stable' | 'rc' | null {
   return ident === 'stable' || ident === 'rc' ? ident : null
 }
 
+const HARDENED_DISABLE_DIAGNOSTIC_UPLOAD: boolean = true
+
 export function resolveDiagnosticTokenEndpoint(): string | null {
+  if (HARDENED_DISABLE_DIAGNOSTIC_UPLOAD) {
+    return null
+  }
   const buildEndpoint = resolveDiagnosticBuildTokenEndpoint()
   // Pin official builds to the support endpoint named by the UI, regardless of user environment.
   if (resolveDiagnosticBuildIdentity()) {

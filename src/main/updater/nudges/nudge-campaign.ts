@@ -8,7 +8,12 @@ export type NudgeConfig = {
   maxVersion?: string
 }
 
+const HARDENED_DISABLE_NUDGES: boolean = true
+
 export async function fetchNudge(): Promise<NudgeConfig | null> {
+  if (HARDENED_DISABLE_NUDGES) {
+    return null
+  }
   try {
     const res = await net.fetch('https://orca.dev/whats-new/nudge.json', {
       signal: AbortSignal.timeout(5000)
