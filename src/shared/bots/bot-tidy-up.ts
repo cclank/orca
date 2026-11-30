@@ -1,5 +1,5 @@
-// Tidy-up: a bot tidies its own memory overnight. The setting lives on the bot; absent means on,
-// each night. A run's summary and the Home Chat line it leaves are read by desktop and phone alike.
+// Tidy-up: a bot tidies its own memory overnight. The setting lives on the bot; absent means off by default
+// in hardened builds. A run's summary and the Home Chat line it leaves are read by desktop and phone alike.
 import * as z from 'zod'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
 import type {
@@ -34,7 +34,7 @@ export type BotTidyUp = { on: boolean; every: TidyUpEvery; since?: number }
 export function botTidyUp(bot: { tidyUp?: z.infer<typeof BotTidyUpSchema> }): BotTidyUp {
   const since = bot.tidyUp?.since
   return {
-    on: bot.tidyUp?.on ?? true,
+    on: bot.tidyUp?.on ?? false,
     every: bot.tidyUp?.every ?? 'night',
     ...(since !== undefined ? { since } : {})
   }

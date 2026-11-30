@@ -65,3 +65,4 @@ git commit -am "feat: my custom modification"
 - `src/main/remote-policies/release-asset-policy-live-update.ts`：禁用 GitHub Release 远程策略轮询（含紧急最低版本策略与 WSL 策略）。
 - `src/main/agent-cli-update/agent-cli-model-requirements.ts`：固定使用本地内置模型清单，禁止每小时拉取 GitHub raw 文件。
 - `src/main/plugins/catalog/{plugin-install-stats-service,plugin-kill-list-service}.ts`：禁止每 6 小时拉取插件安装统计与吊销列表。
+- `src/shared/bots/{bot-look-around,bot-tidy-up}.ts`：默认关闭 Bot「巡视（Look around）」与夜间「记忆维护（Tidy-up）」（`on: false`），避免后台自动起 Agent 会话，仅在手动开启时运行。
