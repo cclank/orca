@@ -66,3 +66,4 @@ git commit -am "feat: my custom modification"
 - `src/main/agent-cli-update/agent-cli-model-requirements.ts`：固定使用本地内置模型清单，禁止每小时拉取 GitHub raw 文件。
 - `src/main/plugins/catalog/{plugin-install-stats-service,plugin-kill-list-service}.ts`：禁止每 6 小时拉取插件安装统计与吊销列表。
 - `src/shared/bots/{bot-look-around,bot-tidy-up}.ts`：默认关闭 Bot「巡视（Look around）」与夜间「记忆维护（Tidy-up）」（`on: false`），避免后台自动起 Agent 会话，仅在手动开启时运行。
+- `src/shared/settings/{default-global-settings,host-owned-settings}.ts` 与 `src/main/runtime/agent-session/installation/runtime-structured-agent-session-bootstrap.ts`：默认关闭 Claude 长会话闲时自动压缩（`nativeChatIdleCompaction: false`），避免弃用长会话在闲置约 54 分钟时后台自动触发 `/compact`；仍可在设置页 `Chat → Compact idle Claude chats` 手动开启。
